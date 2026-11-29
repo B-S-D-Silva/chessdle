@@ -14,35 +14,36 @@
 <body id="topo">
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-    <header class="cabecalho">
+    <div class="cabecalho" role="banner">
         <a class="marca" href="/"><span aria-hidden="true">♞</span> entre lances <span class="marca-ponto">.</span></a>
 
-        <nav aria-label="Principal">
+        <div aria-label="Principal" class="navegacao" role="navigation">
             <a href="/#aprender">O jogo</a>
             <a href="/historia.html">Minha história</a>
             <a href="/ranking.html">Favoritos</a>
             <a href="/quiz/quiz.html">Quiz ↗</a>
             <a href="/dashboard/dashboard.html">Dashboard</a>
-        </nav>
+            <a href="/agradecimentos.html">Agradecimentos</a>
+        </div>
 
         <div class="conta">
             <a href="/login.html" data-entrar>Entrar</a>
             <span data-nome hidden></span>
             <button class="link-botao" data-sair hidden>Sair</button>
         </div>
-    </header>
+    </div>
 
-    <main id="conteudo" class="margem pagina-conta">
+    <div id="conteudo" class="margem pagina-conta" role="main">
 
-        <section class="conta-editorial">
+        <div class="conta-editorial">
             <p class="etiqueta">UM CONVITE PARA PENSAR</p>
             <span class="grande-peca" aria-hidden="true">♘</span>
             <h1>Todo encontro <br> começa com <br> <em>um movimento.</em></h1>
             <p>Crie um pequeno espaço para a curiosidade. <br> O próximo lance pode ser seu.</p>
             <a class="link-seta" href="/">← Voltar ao meu caderno</a>
-        </section>
+        </div>
 
-        <section class="painel-conta" aria-labelledby="titulo-formulario">
+        <div class="painel-conta" aria-labelledby="titulo-formulario">
             <p class="etiqueta">SEU PRIMEIRO LANCE</p>
             <h2 id="titulo-formulario">Criar conta</h2>
             <p>Só o essencial para participar do quiz.</p>
@@ -57,20 +58,20 @@
                 <p class="ajuda" id="ajuda-senha">Use de 8 a 128 caracteres.</p>
                 <label for="confirmacao">Confirmar senha</label>
                 <input id="confirmacao" name="confirmacao" type="password" autocomplete="new-password" minlength="8" maxlength="128" required>
-                <output id="mensagem-form" class="mensagem" role="status" aria-live="polite"></output>
+                <div id="mensagem-form" class="mensagem mensagem-saida" role="status" aria-live="polite"></div>
                 <button class="botao" type="submit">Criar minha conta <span aria-hidden="true">→</span></button>
             </form>
 
             <p class="alternativa">Já tem conta? <a href="/login.html">Entre aqui</a></p>
-        </section>
+        </div>
 
-    </main>
+    </div>
 
-    <footer class="rodape">
+    <div class="rodape" role="contentinfo">
         <a class="marca" href="/">♞ entre lances.</a>
         <p>Um olhar pessoal sobre o jogo e o que fica além dele.</p>
         <a href="/#topo">Voltar ao topo ↑</a>
-    </footer>
+    </div>
 
     <script>
         let formulario = document.querySelector("#form-conta");

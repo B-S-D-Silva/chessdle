@@ -27,3 +27,15 @@ function limparSessao() {
 }
 
 mostrarConta();
+
+function alternarRegra(botao) {
+    let texto = document.querySelector(`#${botao.getAttribute("aria-controls")}`);
+    texto.hidden = !texto.hidden;
+    if (texto.hidden) {
+        botao.setAttribute("aria-expanded", "false");
+        botao.querySelector("span").textContent = "+";
+    } else {
+        botao.setAttribute("aria-expanded", "true");
+        botao.querySelector("span").textContent = "−";
+    }
+}

@@ -8,6 +8,7 @@ Entre lances é um site pessoal de xadrez em português. A estrutura segue o pro
 - public/styles: estilos do site.
 - public/assets: fotos e imagens.
 - public/index.html, historia.html e ranking.html: páginas públicas.
+- public/agradecimentos.html e public/styles/agradecimentos.css: agradecimentos pessoais a Kevin, ao pai, à equipe da SPTech e aos colegas das Sprints 1 e 2.
 - public/login.html e cadastro.html: formulários com JavaScript na própria página, como no exemplo.
 - public/quiz/quiz.html e public/js/quiz.js: quiz.
 - public/dashboard/dashboard.html e public/js/dashboard.js: indicadores, gráfico e histórico.

@@ -14,25 +14,26 @@
 <body id="topo">
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-    <header class="cabecalho">
+    <div class="cabecalho" role="banner">
         <a class="marca" href="/"><span aria-hidden="true">♞</span> entre lances <span class="marca-ponto">.</span></a>
 
-        <nav aria-label="Principal">
+        <div aria-label="Principal" class="navegacao" role="navigation">
             <a href="/#aprender">O jogo</a>
             <a href="/historia.html">Minha história</a>
             <a href="/ranking.html">Favoritos</a>
             <a href="/quiz/quiz.html">Quiz ↗</a>
             <a href="/dashboard/dashboard.html">Dashboard</a>
-        </nav>
+            <a href="/agradecimentos.html">Agradecimentos</a>
+        </div>
 
         <div class="conta">
             <a href="/login.html" data-entrar>Entrar</a>
             <span data-nome hidden></span>
             <button class="link-botao" data-sair hidden>Sair</button>
         </div>
-    </header>
+    </div>
 
-    <main id="conteudo" class="margem pagina-quiz">
+    <div id="conteudo" class="margem pagina-quiz" role="main">
         <div class="titulo-secao">
             <p class="etiqueta">04 / EXPERIMENTAR</p>
             <h1>Seu próximo <br> <em>bom palpite.</em></h1>
@@ -48,7 +49,7 @@
             </div>
         </form>
 
-        <section id="resultado" class="resultado" tabindex="-1" aria-labelledby="titulo-resultado" hidden>
+        <div id="resultado" class="resultado" tabindex="-1" aria-labelledby="titulo-resultado" hidden>
             <p class="etiqueta">CADA RESPOSTA, UMA DESCOBERTA</p>
             <h2 id="titulo-resultado"></h2>
             <p id="texto-resultado"></p>
@@ -56,16 +57,16 @@
                 <a class="botao" href="/dashboard/dashboard.html">Ver meu desempenho →</a>
             </div>
             <a href="/#aprender">Rever o básico →</a>
-        </section>
+        </div>
 
         <noscript>Ative o JavaScript para responder ao quiz.</noscript>
-    </main>
+    </div>
 
-    <footer class="rodape">
+    <div class="rodape" role="contentinfo">
         <a class="marca" href="/">♞ entre lances.</a>
         <p>Um olhar pessoal sobre o jogo e o que fica além dele.</p>
         <a href="/#topo">Voltar ao topo ↑</a>
-    </footer>
+    </div>
 
     <script src="/js/questoes.js" defer></script>
     <script src="/js/quiz.js" defer></script>

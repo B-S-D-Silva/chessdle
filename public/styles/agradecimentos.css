@@ -1,0 +1,331 @@
+.pagina-agradecimentos {
+    max-width: 1060px;
+    color: #302e28;
+}
+
+.abertura-obrigado {
+    position: relative;
+    padding: 80px 0 45px;
+}
+
+.abertura-obrigado h1 {
+    max-width: 850px;
+    font: normal clamp(3.4rem, 7.8vw, 6.4rem)/0.98 Georgia, serif;
+    letter-spacing: -0.06em;
+}
+
+.abertura-obrigado h1 em {
+    font-style: italic;
+}
+
+.introducao-obrigado {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 35px;
+    margin-top: 35px;
+}
+
+.introducao-obrigado > p {
+    max-width: 460px;
+    color: var(--suave);
+    font-size: 15px;
+}
+
+.assinatura-obrigado,
+.recado-manuscrito {
+    color: var(--vermelho);
+    font: italic 25px/1.3 Georgia, serif;
+}
+
+.assinatura-obrigado {
+    padding-bottom: 12px;
+    transform: rotate(-5deg);
+}
+
+.selo-obrigado {
+    position: absolute;
+    top: 80px;
+    right: 10px;
+    padding: 17px;
+    border: 1px solid var(--vermelho);
+    color: var(--vermelho);
+    text-align: center;
+    font: bold 12px/1.5 var(--maquina);
+    transform: rotate(9deg);
+}
+
+.indice-obrigado {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 18px 0;
+    border-block: 1px solid #c8c2b3;
+    font: 12px var(--maquina);
+}
+
+.indice-obrigado a {
+    text-decoration: none;
+}
+
+.indice-obrigado span {
+    margin-right: 10px;
+    color: var(--vermelho);
+}
+
+.album-obrigado {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: start;
+    gap: 65px 35px;
+    padding: 65px 0;
+}
+
+.album-obrigado .artigo {
+    scroll-margin-top: 30px;
+}
+
+.album-obrigado h2 {
+    font: normal 38px/1.1 Georgia, serif;
+    letter-spacing: -0.035em;
+}
+
+.album-obrigado .artigo p:not(.etiqueta):not(.recado-manuscrito) {
+    margin-top: 20px;
+    font-size: 15px;
+    line-height: 1.85;
+}
+
+.carta-amigo {
+    position: relative;
+    grid-column: span 7;
+    padding: 42px;
+    background: #f1e6cd;
+    box-shadow: 2px 5px 0 #ded4bd;
+    transform: rotate(-1deg);
+}
+
+.carta-amigo::before,
+.lembranca-pai::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 39%;
+    width: 90px;
+    height: 27px;
+    background: #c3a87880;
+    transform: rotate(-4deg);
+}
+
+.carta-amigo .recado-manuscrito {
+    margin-top: 30px;
+    font-size: 22px;
+}
+
+.nota-obrigado {
+    grid-column: span 5;
+    align-self: center;
+    text-align: center;
+    padding: 20px;
+    transform: rotate(3deg);
+}
+
+.nota-obrigado > span:first-child {
+    font-size: 70px;
+    color: var(--verde);
+}
+
+.nota-obrigado p {
+    margin-top: 15px;
+    font: 29px/1.3 Georgia, serif;
+}
+
+.nota-obrigado em {
+    font-style: italic;
+}
+
+.seta-obrigado {
+    display: block;
+    margin-top: 12px;
+    font-size: 55px;
+    color: var(--vermelho);
+}
+
+.pagina-pai {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: 55px;
+    padding: 55px;
+    background: #26483e;
+    color: #fff8e9;
+}
+
+.lembranca-pai {
+    position: relative;
+    padding: 12px 12px 20px;
+    background: #fffcf3;
+    box-shadow: 8px 10px 0 #17382d;
+    transform: rotate(-4deg);
+}
+
+.lembranca-pai img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center 65%;
+}
+
+.lembranca-pai .legenda {
+    display: block;
+    padding-top: 18px;
+    color: #514b40;
+    text-align: center;
+    font: italic 20px Georgia, serif;
+}
+
+.texto-pai .etiqueta {
+    color: #d8c19a;
+}
+
+.texto-pai h2 {
+    font-size: clamp(2.5rem, 4.5vw, 3.5rem);
+}
+
+.texto-pai h2 em {
+    color: #e6bd8f;
+    font-style: italic;
+}
+
+.folha-sptech {
+    grid-column: span 5;
+    padding: 35px 30px 35px 38px;
+    border-left: 2px solid #b76f6090;
+    background: #f3f0e7;
+}
+
+.folha-sptech h2 {
+    font-size: 31px;
+}
+
+.pagina-equipe {
+    grid-column: span 7;
+    padding: 30px 0 0 15px;
+}
+
+.nomes-equipe {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-top: 30px;
+    padding-block: 22px;
+    border-block: 1px solid #c8c2b3;
+}
+
+.nomes-equipe h3 {
+    color: var(--verde);
+    font: 12px var(--maquina);
+}
+
+.nomes-equipe h3 span {
+    font-size: 22px;
+}
+
+.nomes-equipe .lista {
+    list-style: none;
+    padding: 0;
+    margin: 18px 0 0;
+    font: 22px/1.6 Georgia, serif;
+}
+
+.recado-equipe {
+    color: var(--suave);
+}
+
+.fim-obrigado {
+    padding: 15px 0 50px;
+    text-align: center;
+}
+
+.fim-obrigado > span {
+    color: var(--vermelho);
+    font-size: 35px;
+}
+
+.fim-obrigado p {
+    margin: 20px 0;
+    font: italic clamp(1.8rem, 4vw, 2.6rem)/1.25 Georgia, serif;
+}
+
+.fim-obrigado a {
+    color: var(--verde);
+    font: 12px var(--maquina);
+}
+
+@media (max-width: 750px) {
+    .abertura-obrigado {
+        padding-top: 50px;
+    }
+
+    .selo-obrigado {
+        display: none;
+    }
+
+    .introducao-obrigado {
+        flex-direction: column;
+        align-items: start;
+        gap: 20px;
+    }
+
+    .indice-obrigado {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .album-obrigado {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding-block: 40px;
+    }
+
+    .album-obrigado > * {
+        grid-column: 1;
+    }
+
+    .carta-amigo {
+        padding: 30px 25px;
+        transform: none;
+    }
+
+    .nota-obrigado {
+        display: none;
+    }
+
+    .pagina-pai {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 35px 25px;
+    }
+
+    .lembranca-pai {
+        width: min(100%, 270px);
+        margin: 0 auto;
+        transform: rotate(-2deg);
+    }
+
+    .folha-sptech {
+        padding: 30px 25px;
+    }
+
+    .pagina-equipe {
+        padding: 10px 0;
+    }
+
+    .album-obrigado h2 {
+        font-size: 32px;
+    }
+}

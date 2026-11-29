@@ -14,25 +14,26 @@
 <body id="topo">
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-    <header class="cabecalho">
+    <div class="cabecalho" role="banner">
         <a class="marca" href="/"><span aria-hidden="true">♞</span> entre lances <span class="marca-ponto">.</span></a>
 
-        <nav aria-label="Principal">
+        <div aria-label="Principal" class="navegacao" role="navigation">
             <a href="/#aprender">O jogo</a>
             <a href="/historia.html">Minha história</a>
             <a href="/ranking.html" aria-current="page">Favoritos</a>
             <a href="/quiz/quiz.html">Quiz ↗</a>
             <a href="/dashboard/dashboard.html">Dashboard</a>
-        </nav>
+            <a href="/agradecimentos.html">Agradecimentos</a>
+        </div>
 
         <div class="conta">
             <a href="/login.html" data-entrar>Entrar</a>
             <span data-nome hidden></span>
             <button class="link-botao" data-sair hidden>Sair</button>
         </div>
-    </header>
+    </div>
 
-    <main id="conteudo" class="margem secao pagina-ranking">
+    <div id="conteudo" class="margem secao pagina-ranking" role="main">
         <div class="titulo-secao">
             <p class="etiqueta">03 / MINHAS REFERÊNCIAS</p>
             <h1>Cinco jeitos de <br> <em>enxergar o jogo.</em></h1>
@@ -40,13 +41,13 @@
         </div>
         <div class="ranking">
 
-            <article class="favorito">
+            <div class="favorito artigo">
                 <span class="posicao">1</span>
 
-                <figure class="retrato-jogador">
+                <div class="retrato-jogador moldura">
                     <img src="/assets/jogadores/bobby-fischer.jpg" alt="Retrato de Bobby Fischer" width="160" height="200" loading="lazy">
-                    <figcaption><a href="https://commons.wikimedia.org/wiki/File:Bobby_Fischer_1960_in_Leipzig.jpg">Bundesarchiv, Bild 183-76052-0335 / Ulrich Kohls; recorte: Karpouzi</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/de/">CC BY-SA 3.0 DE</a></figcaption>
-                </figure>
+                    <div class="legenda"><a href="https://commons.wikimedia.org/wiki/File:Bobby_Fischer_1960_in_Leipzig.jpg">Bundesarchiv, Bild 183-76052-0335 / Ulrich Kohls; recorte: Karpouzi</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/de/">CC BY-SA 3.0 DE</a></div>
+                </div>
 
                 <div>
                     <h2>Bobby Fischer</h2>
@@ -56,15 +57,15 @@
                     <p>Gosto muito do Bobby Fischer. Pra mim, o que dá a medida do gênio que ele era é a distância que abriu no ranking mundial: chegou a ficar 125 pontos de rating à frente de Boris Spassky, o segundo colocado. Depois, venceu o próprio Spassky e encerrou 24 anos de domínio soviético no campeonato mundial.</p>
                     <p class="feito"><strong>Para lembrar</strong> Tornou-se campeão mundial em 1972, ao vencer Boris Spassky em Reykjavík. <a href="https://museum.fide.com/exhibits/icelandic-chess-federations-1972-world-championship-match-commemorative-program">Fonte: FIDE</a></p>
                 </div>
-            </article>
+            </div>
 
-            <article class="favorito">
+            <div class="favorito artigo">
                 <span class="posicao">2</span>
 
-                <figure class="retrato-jogador">
+                <div class="retrato-jogador moldura">
                     <img src="/assets/jogadores/judit-polgar.jpg" alt="Retrato de Judit Polgár" width="160" height="200" loading="lazy">
-                    <figcaption><a href="https://commons.wikimedia.org/wiki/File:Judit_Polg%C3%A1r_2013.jpg">Przemysław Jahr</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></figcaption>
-                </figure>
+                    <div class="legenda"><a href="https://commons.wikimedia.org/wiki/File:Judit_Polg%C3%A1r_2013.jpg">Przemysław Jahr</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></div>
+                </div>
 
                 <div>
                     <h2>Judit Polgár</h2>
@@ -74,15 +75,15 @@
                     <p>Acho curiosa a história da Judit. O pai dela acreditava que dava pra formar gênios e resolveu colocar essa ideia em prática ensinando xadrez às filhas. A Judit cresceu e bateu de frente com a elite mundial. Pra mim, ela é a maior enxadrista da história, e o que mais admiro é que ela conquistou seu lugar jogando de igual pra igual com os melhores do mundo.</p>
                     <p class="feito"><strong>Para lembrar</strong> Em 2005, chegou ao oitavo lugar do ranking mundial absoluto.</p>
                 </div>
-            </article>
+            </div>
 
-            <article class="favorito">
+            <div class="favorito artigo">
                 <span class="posicao">3</span>
 
-                <figure class="retrato-jogador">
+                <div class="retrato-jogador moldura">
                     <img src="/assets/jogadores/mikhail-tal.jpg" alt="Retrato de Mikhail Tal" width="160" height="200" loading="lazy">
-                    <figcaption><a href="https://commons.wikimedia.org/wiki/File:Mikhail_Tal_1962.jpg">Harry Pot / Anefo</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/nl/">CC BY-SA 3.0 NL</a></figcaption>
-                </figure>
+                    <div class="legenda"><a href="https://commons.wikimedia.org/wiki/File:Mikhail_Tal_1962.jpg">Harry Pot / Anefo</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/nl/">CC BY-SA 3.0 NL</a></div>
+                </div>
 
                 <div>
                     <h2>Mikhail Tal</h2>
@@ -92,15 +93,15 @@
                     <p>Pra mim, o xadrez do Tal é o mais bonito de assistir. Ele sacrificava uma peça, às vezes outra, e eu ficava tentando entender de onde ia sair o ataque. O que mais me fascina é rever essas posições com a ajuda de um computador e descobrir que, às vezes, aquele lance que parecia loucura era mesmo o melhor do tabuleiro.</p>
                     <p class="feito"><strong>Para lembrar</strong> Conquistou o título mundial em 1960, contra Mikhail Botvinnik.</p>
                 </div>
-            </article>
+            </div>
 
-            <article class="favorito">
+            <div class="favorito artigo">
                 <span class="posicao">4</span>
 
-                <figure class="retrato-jogador">
+                <div class="retrato-jogador moldura">
                     <img src="/assets/jogadores/magnus-carlsen.jpg" alt="Retrato de Magnus Carlsen" width="160" height="200" loading="lazy">
-                    <figcaption><a href="https://commons.wikimedia.org/wiki/File:Magnus_Carlsen_Tata_2023_-_71_(cropped_v4).jpg">Frans Peeters Photography</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></figcaption>
-                </figure>
+                    <div class="legenda"><a href="https://commons.wikimedia.org/wiki/File:Magnus_Carlsen_Tata_2023_-_71_(cropped_v4).jpg">Frans Peeters Photography</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></div>
+                </div>
 
                 <div>
                     <h2>Magnus Carlsen</h2>
@@ -110,15 +111,15 @@
                     <p>Quando alguém pergunta quem foi o melhor de todos os tempos, eu penso no Magnus Carlsen. Ele foi campeão mundial mais de uma vez no clássico, no rápido e no blitz. E ainda chegou aos 2.882 pontos de rating clássico, a maior marca da história. O que me impressiona é ele conseguir ganhar tanto com horas pra pensar e também com poucos minutos no relógio.</p>
                     <p class="feito"><strong>Para lembrar</strong> Conquistou seu primeiro título mundial clássico em 2013.</p>
                 </div>
-            </article>
+            </div>
 
-            <article class="favorito">
+            <div class="favorito artigo">
                 <span class="posicao">5</span>
 
-                <figure class="retrato-jogador">
+                <div class="retrato-jogador moldura">
                     <img src="/assets/jogadores/hikaru-nakamura.jpg" alt="Retrato de Hikaru Nakamura" width="160" height="200" loading="lazy">
-                    <figcaption><a href="https://commons.wikimedia.org/wiki/File:Hikaru_Nakamura_at_the_2026_Naroditsky_Memorial_Rapid_and_Blitz_(v2).jpg">ChessKelly</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
-                </figure>
+                    <div class="legenda"><a href="https://commons.wikimedia.org/wiki/File:Hikaru_Nakamura_at_the_2026_Naroditsky_Memorial_Rapid_and_Blitz_(v2).jpg">ChessKelly</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div>
+                </div>
 
                 <div>
                     <h2>Hikaru Nakamura</h2>
@@ -128,7 +129,7 @@
                     <p>Acho que o talento do Hikaru acabou um pouco ofuscado por ele ser da mesma geração do Carlsen. Mesmo assim, foi um dos jogadores que eu mais acompanhei. Sempre gostei do jeito dele: acho o Hikaru carismático, me divirto vendo as partidas e, quando penso em quanto xadrez já assisti, boa parte foi com ele.</p>
                     <p class="feito"><strong>Para lembrar</strong> Conquistou o Campeonato Mundial de Fischer Random em 2022. <a href="https://www.fide.com/new-us-world-champion-nakamura-follows-in-bobby-fischers-footsteps/">Fonte: FIDE</a></p>
                 </div>
-            </article>
+            </div>
 
         </div>
         <p class="nota-fotos">Fotografias da Wikimedia Commons. Cada retrato tem um link para a fonte e a licença de uso; o enquadramento é adaptado à página.</p>
@@ -136,13 +137,13 @@
             <a class="link-seta" href="/historia.html">← Voltar à minha história</a>
             <a class="botao" href="/quiz/quiz.html">Experimentar o quiz <span aria-hidden="true">↗</span></a>
         </div>
-    </main>
+    </div>
 
-    <footer class="rodape">
+    <div class="rodape" role="contentinfo">
         <a class="marca" href="/">♞ entre lances.</a>
         <p>Um olhar pessoal sobre o jogo e o que fica além dele.</p>
         <a href="#topo">Voltar ao topo ↑</a>
-    </footer>
+    </div>
 
 </body>
 

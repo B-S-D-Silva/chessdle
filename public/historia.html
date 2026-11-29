@@ -15,87 +15,82 @@
 <body id="topo">
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-    <header class="cabecalho">
+    <div class="cabecalho" role="banner">
         <a class="marca" href="/"><span aria-hidden="true">♞</span> entre lances <span class="marca-ponto">.</span></a>
 
-        <nav aria-label="Principal">
+        <div aria-label="Principal" class="navegacao" role="navigation">
             <a href="/#aprender">O jogo</a>
             <a href="/historia.html" aria-current="page">Minha história</a>
             <a href="/ranking.html">Favoritos</a>
             <a href="/quiz/quiz.html">Quiz ↗</a>
             <a href="/dashboard/dashboard.html">Dashboard</a>
-        </nav>
+            <a href="/agradecimentos.html">Agradecimentos</a>
+        </div>
 
         <div class="conta">
             <a href="/login.html" data-entrar>Entrar</a>
             <span data-nome hidden></span>
             <button class="link-botao" data-sair hidden>Sair</button>
         </div>
-    </header>
+    </div>
 
-    <main id="conteudo" class="pagina-historia">
+    <div id="conteudo" class="pagina-historia" role="main">
 
-        <section class="margem abertura-historia" aria-labelledby="titulo-historia">
+        <div class="margem abertura-historia" aria-labelledby="titulo-historia">
             <p class="etiqueta">02 / MINHA HISTÓRIA · UM ÁLBUM DE LEMBRANÇAS</p>
             <h1 id="titulo-historia">Os lances que <br> me trouxeram <em>até aqui.</em></h1>
             <p>Quando eu era criança, fiquei curioso com o xadrez e pedi pro meu pai me ensinar a jogar. Ele também não sabia, mas aprendeu só pra me ensinar.</p>
             <a class="convite-rolagem" href="#infancia">Role para acompanhar minha história <span aria-hidden="true">↓</span></a>
             <span class="peca-abertura" aria-hidden="true">♙</span>
-        </section>
+        </div>
 
-        <nav class="capitulos-nav" aria-label="Capítulos da minha história">
+        <div class="capitulos-nav navegacao" aria-label="Capítulos da minha história" role="navigation">
             <a href="#infancia" aria-current="location"><span>01</span> O começo</a>
             <a href="#significado"><span>02</span> Os encontros</a>
             <a href="#reencontro"><span>03</span> O reencontro</a>
-        </nav>
+        </div>
 
         <div class="margem album-trilha">
-            <ol class="trilha">
+            <div class="trilha lista" role="list">
 
-                <li class="capitulo" id="infancia">
-                    <svg class="caminho-desenhado" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                        <path class="caminho-base" d="M50 0 L50 60 C100 110 100 170 50 220 C0 270 0 330 50 380 C100 430 100 490 50 540 C0 590 0 650 50 700 C100 750 100 810 50 860 C0 910 0 970 50 1000"/>
-                        <path class="caminho-costura" d="M50 0 L50 60 C100 110 100 170 50 220 C0 270 0 330 50 380 C100 430 100 490 50 540 C0 590 0 650 50 700 C100 750 100 810 50 860 C0 910 0 970 50 1000"/>
-                    </svg>
+                <div class="capitulo item-lista" id="infancia" role="listitem">
+                    <img class="caminho-desenhado" src="/assets/memorias/caminho.svg" alt="">
 
                     <span class="marco-trilha" aria-hidden="true">♙</span>
 
-                    <article class="memoria-trilha" aria-labelledby="titulo-infancia">
+                    <div class="memoria-trilha artigo" aria-labelledby="titulo-infancia">
                         <p class="etiqueta">01 / INFÂNCIA</p>
                         <h2 id="titulo-infancia">Tudo começou <br> com um tabuleiro <br> <em>de damas.</em></h2>
                         <p>Na época, eu tinha um tabuleiro de damas. Hoje, quando lembro dele, penso no tempo que meu pai dedicou a aprender um jogo só porque eu tinha vontade de jogar com ele.</p>
                         <p class="frase-memoria">Antes de entender o valor de cada peça, eu já estava recebendo algo muito maior.</p>
                         <a class="proximo-capitulo" href="#significado">O que ficou comigo <span aria-hidden="true">↓</span></a>
-                    </article>
+                    </div>
 
                     <div class="album-fotos" aria-label="Fotos da infância">
                         <p class="anotacao-album">foi aqui que tudo começou ↙</p>
 
-                        <figure class="foto-polaroid">
+                        <div class="foto-polaroid moldura">
                             <img class="foto-memoria retrato-infancia" src="/assets/memorias/eu-e-meu-pai.png" alt="Meu pai me dando um beijo quando eu era bebê." loading="lazy">
-                            <figcaption>Eu com meu pai e minha irmã, meus primeiros parceiros de jogo.</figcaption>
-                        </figure>
+                            <div class="legenda">Eu com meu pai e minha irmã, meus primeiros parceiros de jogo.</div>
+                        </div>
 
                     </div>
-                </li>
+                </div>
 
-                <li class="capitulo" id="significado">
-                    <svg class="caminho-desenhado" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                        <path class="caminho-base" d="M50 0 L50 60 C100 110 100 170 50 220 C0 270 0 330 50 380 C100 430 100 490 50 540 C0 590 0 650 50 700 C100 750 100 810 50 860 C0 910 0 970 50 1000"/>
-                        <path class="caminho-costura" d="M50 0 L50 60 C100 110 100 170 50 220 C0 270 0 330 50 380 C100 430 100 490 50 540 C0 590 0 650 50 700 C100 750 100 810 50 860 C0 910 0 970 50 1000"/>
-                    </svg>
+                <div class="capitulo item-lista" id="significado" role="listitem">
+                    <img class="caminho-desenhado" src="/assets/memorias/caminho.svg" alt="">
 
                     <span class="marco-trilha" aria-hidden="true">♘</span>
 
-                    <article class="memoria-trilha" aria-labelledby="titulo-significado">
+                    <div class="memoria-trilha artigo" aria-labelledby="titulo-significado">
                         <p class="etiqueta">02 / O QUE O XADREZ REPRESENTA PARA MIM</p>
 
-                        <figure class="citacao-trilha">
-                            <blockquote>
+                        <div class="citacao-trilha moldura">
+                            <div class="citacao">
                                 <p>“Saber jogar xadrez é sinal de um cavalheiro; saber jogar xadrez bem é sinal de uma vida desperdiçada.”</p>
-                            </blockquote>
-                            <figcaption>Atribuída a Paul Morphy · tradução livre.</figcaption>
-                        </figure>
+                            </div>
+                            <div class="legenda">Atribuída a Paul Morphy · tradução livre.</div>
+                        </div>
 
                         <h2 id="titulo-significado">Então eu não desperdicei <em>minha vida.</em></h2>
                         <p class="brincadeira">É que eu não sou tão bom no xadrez assim.</p>
@@ -103,60 +98,57 @@
                         <p>Foi ao redor do tabuleiro que tive grandes conversas com amigos e família. Entre um lance e outro, compartilhamos tempo de verdade: estar junto, conversar e aproveitar a companhia.</p>
                         <p class="frase-memoria">Nem sempre lembro quem ganhou. O que fica comigo são as conversas e as pessoas.</p>
                         <a class="proximo-capitulo" href="#reencontro">O caminho de volta <span aria-hidden="true">↓</span></a>
-                    </article>
+                    </div>
 
                     <div class="album-fotos" aria-label="Fotos de momentos com amigos e família">
                         <p class="anotacao-album">a melhor parte era a companhia…</p>
 
-                        <figure class="foto-polaroid">
+                        <div class="foto-polaroid moldura">
                             <img class="foto-memoria" src="/assets/memorias/pessoas-do-jogo.png" alt="Selfie do grupo de amigos reunido na calçada." loading="lazy">
-                            <figcaption>As pessoas que fazem parte do jogo.</figcaption>
-                        </figure>
+                            <div class="legenda">As pessoas que fazem parte do jogo.</div>
+                        </div>
 
-                        <figure class="foto-polaroid foto-pequena">
+                        <div class="foto-polaroid foto-pequena moldura">
                             <div class="espaco-foto" role="img" aria-label="Espaço reservado para uma foto de uma partida ou encontro">
                                 <span aria-hidden="true">♘</span>
                                 <p>entre uma conversa e outra</p>
                             </div>
-                            <figcaption>Quem ganhou mesmo? Nem lembro.</figcaption>
-                        </figure>
+                            <div class="legenda">Quem ganhou mesmo? Nem lembro.</div>
+                        </div>
 
                     </div>
-                </li>
+                </div>
 
-                <li class="capitulo" id="reencontro">
-                    <svg class="caminho-desenhado" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                        <path class="caminho-base" d="M50 0 L50 60 C100 110 100 170 50 220 C0 270 0 330 50 380 C100 430 100 490 50 540 C0 590 0 650 50 700 C100 750 100 810 50 860 C0 910 0 970 50 1000"/>
-                        <path class="caminho-costura" d="M50 0 L50 60 C100 110 100 170 50 220 C0 270 0 330 50 380 C100 430 100 490 50 540 C0 590 0 650 50 700 C100 750 100 810 50 860 C0 910 0 970 50 1000"/>
-                    </svg>
+                <div class="capitulo item-lista" id="reencontro" role="listitem">
+                    <img class="caminho-desenhado" src="/assets/memorias/caminho.svg" alt="">
 
                     <span class="marco-trilha" aria-hidden="true">♖</span>
 
-                    <article class="memoria-trilha" aria-labelledby="titulo-reencontro">
+                    <div class="memoria-trilha artigo" aria-labelledby="titulo-reencontro">
                         <p class="etiqueta">03 / O REENCONTRO</p>
                         <h2 id="titulo-reencontro">Voltar ao tabuleiro. <br> <em>Voltar para mim.</em></h2>
                         <p>Depois do término, voltei a fazer coisas de que eu gostava. Uma delas foi jogar xadrez.</p>
                         <p>Perdi as primeiras partidas. Não fez diferença. Bastou voltar ao tabuleiro pra lembrar por que eu gostava tanto do jogo.</p>
                         <p class="frase-memoria">Minha meta pro ano que vem é jogar campeonatos abertos, só por diversão.</p>
-                    </article>
+                    </div>
 
                     <div class="album-fotos" aria-label="Foto do reencontro com o xadrez">
                         <p class="anotacao-album">um novo capítulo, do meu jeito ↙</p>
 
-                        <figure class="foto-polaroid">
+                        <div class="foto-polaroid moldura">
                             <img class="foto-memoria" src="/assets/memorias/um-novo-capitulo.png" alt="Partida de xadrez online com o bispo branco em d3 e os relógios dos dois jogadores." loading="lazy">
-                            <figcaption>Ainda eu. Com um novo olhar.</figcaption>
-                        </figure>
+                            <div class="legenda">Ainda eu. Com um novo olhar.</div>
+                        </div>
 
                         <p class="bilhete-album">Lembrar do que eu gosto <br> também é um jeito de <br> lembrar de quem eu sou.</p>
                     </div>
-                </li>
+                </div>
 
-            </ol>
+            </div>
 
         </div>
 
-        <section class="margem fim-trilha" aria-labelledby="titulo-fim">
+        <div class="margem fim-trilha" aria-labelledby="titulo-fim">
             <span aria-hidden="true">♞</span>
             <p class="etiqueta">A HISTÓRIA CONTINUA</p>
             <h2 id="titulo-fim">Ainda tenho muito <br> <em>para jogar. E para viver.</em></h2>
@@ -165,15 +157,15 @@
                 <a class="botao" href="/ranking.html">Quem me inspira <span aria-hidden="true">↗</span></a>
                 <a class="link-seta" href="/#aprender">Conheça o jogo →</a>
             </div>
-        </section>
+        </div>
 
-    </main>
+    </div>
 
-    <footer class="rodape">
+    <div class="rodape" role="contentinfo">
         <a class="marca" href="/">♞ entre lances.</a>
         <p>Um olhar pessoal sobre o jogo e o que fica além dele.</p>
         <a href="#topo">Voltar ao topo ↑</a>
-    </footer>
+    </div>
 
 </body>
 

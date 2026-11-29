@@ -26,11 +26,11 @@ function iniciarQuiz() {
         }
 
         areaQuestoes.innerHTML += `
-            <fieldset class="questao">
-                <legend>${i + 1}. ${pergunta.enunciado}</legend>
+            <div class="questao" role="group" aria-labelledby="pergunta-${i}">
+                <div class="titulo-questao" id="pergunta-${i}">${i + 1}. ${pergunta.enunciado}</div>
                 ${alternativas}
                 <p class="explicacao" id="explicacao-${i}"></p>
-            </fieldset>`;
+            </div>`;
     }
 }
 

@@ -53,22 +53,6 @@
     pointer-events: none;
 }
 
-.caminho-base {
-    fill: none;
-    stroke: #b99570;
-    stroke-width: 16;
-    stroke-linecap: round;
-    vector-effect: non-scaling-stroke;
-}
-
-.caminho-costura {
-    fill: none;
-    stroke: #fffaf0;
-    stroke-width: 2;
-    stroke-dasharray: 4 8;
-    vector-effect: non-scaling-stroke;
-}
-
 .capitulo {
     position: relative;
     display: grid;
@@ -182,7 +166,7 @@
     background: #c8ad7e99;
 }
 
-.foto-polaroid figcaption {
+.foto-polaroid .legenda {
     display: block;
     text-align: center;
     font: 15px/1.6 var(--mao);
@@ -226,7 +210,7 @@
     font: 17px var(--mao);
 }
 
-.espaco-foto > small {
+.espaco-foto > .texto-pequeno {
     font-size: 11px;
 }
 
@@ -246,17 +230,17 @@
     background: #dfd9bb;
 }
 
-.citacao-trilha blockquote {
+.citacao-trilha .citacao {
     margin: 0;
     font: bold 20px/1.5 Georgia, serif;
 }
 
-.citacao-trilha figcaption {
+.citacao-trilha .legenda {
     display: block;
     font-size: 11px;
 }
 
-.citacao-trilha details p {
+.citacao-trilha .detalhes p {
     font-size: 12px;
 }
 

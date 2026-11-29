@@ -1,81 +1,90 @@
 let mensagemDashboard = document.querySelector("#mensagem-dashboard");
 let botaoAtualizar = document.querySelector("#atualizar-dashboard");
-let tabela = document.querySelector("#historico-quiz");
+let historico = document.querySelector("#historico-quiz");
 let grafico = document.querySelector("#grafico-quiz");
 let revisao = document.querySelector("#lista-revisao");
+let conteudoDashboard = document.querySelector("#conteudo-dashboard");
 
 function mostrarResumo(resumo) {
+    let media = "—";
+    let melhor = "—";
+    if (Number(resumo.tentativas) > 0) {
+        media = `${Number(resumo.mediaAcertos).toFixed(1)}%`;
+        melhor = `${Number(resumo.melhorResultado).toFixed(1)}%`;
+    }
     document.querySelector("#kpi-tentativas").textContent = resumo.tentativas;
-    document.querySelector("#kpi-media").textContent = "—";
-    document.querySelector("#kpi-melhor").textContent = "—";
-    document.querySelector("#kpi-evolucao").textContent = "—";
-
-    if (resumo.tentativas > 0) {
-        document.querySelector("#kpi-media").textContent = `${Number(resumo.mediaAcertos).toFixed(1)}%`;
-        document.querySelector("#kpi-melhor").textContent = `${Number(resumo.melhorResultado).toFixed(1)}%`;
-    }
-
-    document.querySelector("#conteudo-dashboard").hidden = resumo.tentativas === 0;
-    mensagemDashboard.textContent = "";
-    if (resumo.tentativas === 0) {
-        mensagemDashboard.textContent = "Conclua o quiz para registrar seu primeiro resultado.";
-    }
+    document.querySelector("#kpi-media").textContent = media;
+    document.querySelector("#kpi-melhor").textContent = melhor;
+    document.querySelector("#melhor-percentual").textContent = melhor;
 }
 
 function listarTentativas(tentativas, total) {
+    let evolucao = document.querySelector("#kpi-evolucao");
+    let textoEvolucao = document.querySelector("#texto-evolucao");
+    evolucao.textContent = "—";
+    evolucao.className = "valor-indicador";
+    textoEvolucao.textContent = "A evolução fica disponível após duas tentativas.";
+
     if (tentativas.length >= 2) {
-        let ultima = Number(tentativas[tentativas.length - 1].percentual);
-        let anterior = Number(tentativas[tentativas.length - 2].percentual);
-        document.querySelector("#kpi-evolucao").textContent = `${(ultima - anterior).toFixed(1)} p.p.`;
+        let diferenca = Number(tentativas[0].percentual) - Number(tentativas[1].percentual);
+        evolucao.textContent = `${diferenca.toFixed(1)} p.p.`;
+        textoEvolucao.textContent = "A última tentativa teve o mesmo percentual da anterior.";
+        if (diferenca > 0) {
+            evolucao.textContent = `+${diferenca.toFixed(1)} p.p.`;
+            textoEvolucao.textContent = "Seu percentual de acertos aumentou em relação à tentativa anterior.";
+        } else if (diferenca < 0) {
+            evolucao.className = "valor-indicador negativo";
+            textoEvolucao.textContent = "Seu percentual caiu. Confira as perguntas para revisar antes de tentar de novo.";
+        }
     }
 
-    tabela.innerHTML = "";
-    grafico.innerHTML = `<desc id="descricao-grafico">Percentuais das tentativas. Confira os valores na tabela.</desc>`;
-
-    for (let i = 0; i <= 2; i++) {
-        let valor = i * 50;
-        let altura = 225 - valor * 2;
-        grafico.innerHTML += `
-            <line class="linha-grafico" x1="45" y1="${altura}" x2="625" y2="${altura}"></line>
-            <text class="rotulo-grafico" x="5" y="${altura + 5}">${valor}%</text>`;
+    historico.innerHTML = "";
+    grafico.innerHTML = "";
+    document.querySelector("#historico-vazio").hidden = tentativas.length > 0;
+    if (tentativas.length === 0) {
+        grafico.innerHTML = '<p class="estado-vazio">Conclua seu primeiro quiz para ver a evolução.</p>';
     }
-
     for (let i = 0; i < tentativas.length; i++) {
         let tentativa = tentativas[i];
-        let numero = Number(total) - tentativas.length + i + 1;
+        let numero = Number(total) - i;
         let percentual = Number(tentativa.percentual);
         let data = new Date(tentativa.data).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" });
-        let x = 50 + i * 57;
-        let altura = percentual * 2;
 
-        grafico.innerHTML += `
-            <rect class="barra-grafico" x="${x}" y="${225 - altura}" width="36" height="${altura}">
-                <title>Tentativa ${numero}: ${percentual.toFixed(1)}%</title>
-            </rect>
-            <text class="rotulo-grafico" x="${x}" y="${217 - altura}">${percentual.toFixed(1)}%</text>
-            <text class="rotulo-grafico" x="${x}" y="250">#${numero}</text>`;
-
-        tabela.innerHTML = `
-            <tr>
-                <td>${numero}</td>
-                <td>${data}</td>
-                <td>${Number(tentativa.acertos)} de ${Number(tentativa.total)}</td>
-                <td>${percentual.toFixed(1)}%</td>
-            </tr>${tabela.innerHTML}`;
+        historico.innerHTML += `
+            <div class="linha-historico" role="row">
+                <span role="cell">#${numero}</span>
+                <span role="cell">${data}</span>
+                <span role="cell">${Number(tentativa.acertos)} de ${Number(tentativa.total)}</span>
+                <span class="resultado-historico" role="cell">${percentual.toFixed(1)}%</span>
+            </div>`;
+        grafico.innerHTML = `
+            <div class="coluna-grafico" role="listitem" aria-label="Tentativa ${numero}: ${percentual.toFixed(1)}% de acertos">
+                <span>${percentual.toFixed(1)}%</span>
+                <div class="trilho-grafico" aria-hidden="true">
+                    <div class="barra-grafico" style="height: ${percentual}%"></div>
+                </div>
+                <span>#${numero}</span>
+            </div>${grafico.innerHTML}`;
     }
 }
 
-function listarRevisao(perguntas) {
+function listarRevisao(perguntas, total) {
     revisao.innerHTML = "";
-    if (perguntas.length === 0) {
-        revisao.innerHTML = "<li>Nenhum erro registrado. Belo jogo!</li>";
+    if (total === 0) {
+        revisao.innerHTML = '<p class="estado-vazio">Conclua um quiz para descobrir o que revisar.</p>';
+    } else if (perguntas.length === 0) {
+        revisao.innerHTML = '<p class="estado-vazio">Nenhum erro registrado. Belo jogo!</p>';
     }
     for (let i = 0; i < perguntas.length; i++) {
-        revisao.innerHTML += `<li id="revisao-${i}"></li>`;
+        revisao.innerHTML += `
+            <div class="item-revisao" role="listitem">
+                <p id="revisao-${i}"></p>
+                <span id="erros-${i}"></span>
+            </div>`;
     }
     for (let i = 0; i < perguntas.length; i++) {
-        let pergunta = perguntas[i];
-        document.querySelector(`#revisao-${i}`).textContent = `${pergunta.enunciado} — ${pergunta.erros} erro(s) em ${pergunta.respostas} resposta(s).`;
+        document.querySelector(`#revisao-${i}`).textContent = perguntas[i].enunciado;
+        document.querySelector(`#erros-${i}`).textContent = `${perguntas[i].erros} erro(s) em ${perguntas[i].respostas} resposta(s).`;
     }
 }
 
@@ -87,32 +96,37 @@ function lerResposta(resposta) {
 }
 
 function carregarDashboard() {
-    if (!validarSessao()) {
+    if (!validarSessao() || botaoAtualizar.disabled) {
         return;
     }
-
     let idUsuario = sessionStorage.ID_USUARIO;
-    let total = 0;
+    let resumo = {};
+    let tentativas = [];
     botaoAtualizar.disabled = true;
-    mensagemDashboard.textContent = "Carregando…";
+    conteudoDashboard.setAttribute("aria-busy", "true");
+    mensagemDashboard.textContent = "Carregando seus resultados…";
 
-    fetch(`/dashboard/obterResumo/${idUsuario}`).then(lerResposta).then(function (resumo) {
-        total = Number(resumo.tentativas);
-        mostrarResumo(resumo);
+    fetch(`/dashboard/obterResumo/${idUsuario}`).then(lerResposta).then(function (dados) {
+        resumo = dados;
         return fetch(`/dashboard/listarTentativas/${idUsuario}`);
-    }).then(lerResposta).then(function (tentativas) {
-        let antigasPrimeiro = [];
-        for (let i = tentativas.length - 1; i >= 0; i--) {
-            antigasPrimeiro.push(tentativas[i]);
-        }
-        listarTentativas(antigasPrimeiro, total);
+    }).then(lerResposta).then(function (dados) {
+        tentativas = dados;
         return fetch(`/dashboard/listarRevisao/${idUsuario}`);
     }).then(lerResposta).then(function (perguntas) {
-        listarRevisao(perguntas);
+        let total = Number(resumo.tentativas);
+        mostrarResumo(resumo);
+        listarTentativas(tentativas, total);
+        listarRevisao(perguntas, total);
+        mensagemDashboard.textContent = "Resultados atualizados. Clique nos indicadores para explorar.";
+        if (total === 0) {
+            mensagemDashboard.textContent = "Conclua o quiz para registrar seu primeiro resultado.";
+        }
         botaoAtualizar.disabled = false;
+        conteudoDashboard.setAttribute("aria-busy", "false");
     }).catch(function () {
         botaoAtualizar.disabled = false;
-        mensagemDashboard.textContent = "Não foi possível carregar. Tente novamente.";
+        conteudoDashboard.setAttribute("aria-busy", "false");
+        mensagemDashboard.textContent = "Não foi possível atualizar. Clique em Atualizar resultados para tentar novamente.";
     });
 }
 
