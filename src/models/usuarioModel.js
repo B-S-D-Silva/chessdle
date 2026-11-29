@@ -1,12 +1,13 @@
-const database = require("../database/config");
-async function buscarPorEmail(email) {
-    const linhas = await database.executar("SELECT id, nome, email, senha FROM usuario WHERE email = ?", [email]);
-    return linhas[0] || null;
+let database = require("../database/config");
+
+function autenticar(email, senha) {
+    let instrucaoSql = "SELECT id, nome, email FROM usuario WHERE email = ? AND BINARY senha = ?";
+    return database.executar(instrucaoSql, [email, senha]);
 }
+
 function cadastrar(nome, email, senha) {
-    return database.executar("INSERT INTO usuario (nome, email, senha) VALUES (?, ?, ?)", [nome, email, senha]);
+    let instrucaoSql = "INSERT INTO usuario (nome, email, senha) VALUES (?, ?, ?)";
+    return database.executar(instrucaoSql, [nome, email, senha]);
 }
-function atualizarSenha(id, senha) {
-    return database.executar("UPDATE usuario SET senha = ? WHERE id = ?", [senha, id]);
-}
-module.exports = { buscarPorEmail, cadastrar, atualizarSenha };
+
+module.exports = { autenticar, cadastrar };

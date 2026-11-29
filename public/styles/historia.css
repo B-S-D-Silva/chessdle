@@ -201,6 +201,11 @@
     height: auto;
 }
 
+.foto-memoria.retrato-infancia {
+    aspect-ratio: 1;
+    object-position: center 65%;
+}
+
 .espaco-foto {
     display: flex;
     flex-direction: column;

@@ -14,9 +14,6 @@ function mostrarResumo(resumo) {
         document.querySelector("#kpi-media").textContent = `${Number(resumo.mediaAcertos).toFixed(1)}%`;
         document.querySelector("#kpi-melhor").textContent = `${Number(resumo.melhorResultado).toFixed(1)}%`;
     }
-    if (resumo.evolucao !== null) {
-        document.querySelector("#kpi-evolucao").textContent = `${Number(resumo.evolucao).toFixed(1)} p.p.`;
-    }
 
     document.querySelector("#conteudo-dashboard").hidden = resumo.tentativas === 0;
     mensagemDashboard.textContent = "";
@@ -26,6 +23,12 @@ function mostrarResumo(resumo) {
 }
 
 function listarTentativas(tentativas, total) {
+    if (tentativas.length >= 2) {
+        let ultima = Number(tentativas[tentativas.length - 1].percentual);
+        let anterior = Number(tentativas[tentativas.length - 2].percentual);
+        document.querySelector("#kpi-evolucao").textContent = `${(ultima - anterior).toFixed(1)} p.p.`;
+    }
+
     tabela.innerHTML = "";
     grafico.innerHTML = `<desc id="descricao-grafico">Percentuais das tentativas. Confira os valores na tabela.</desc>`;
 
@@ -76,24 +79,37 @@ function listarRevisao(perguntas) {
     }
 }
 
+function lerResposta(resposta) {
+    if (!resposta.ok) {
+        throw new Error("Não foi possível carregar.");
+    }
+    return resposta.json();
+}
+
 function carregarDashboard() {
+    if (!validarSessao()) {
+        return;
+    }
+
+    let idUsuario = sessionStorage.ID_USUARIO;
+    let total = 0;
     botaoAtualizar.disabled = true;
     mensagemDashboard.textContent = "Carregando…";
 
-    fetch("/quiz/dashboard", { cache: "no-store" }).then(function (resposta) {
-        if (resposta.status === 401) {
-            window.location.href = "/login.html";
-        } else if (!resposta.ok) {
-            botaoAtualizar.disabled = false;
-            mensagemDashboard.textContent = "Não foi possível carregar. Tente novamente.";
-        } else {
-            return resposta.json().then(function (dados) {
-                mostrarResumo(dados.resumo);
-                listarTentativas(dados.recentes, dados.resumo.tentativas);
-                listarRevisao(dados.revisao);
-                botaoAtualizar.disabled = false;
-            });
+    fetch(`/dashboard/obterResumo/${idUsuario}`).then(lerResposta).then(function (resumo) {
+        total = Number(resumo.tentativas);
+        mostrarResumo(resumo);
+        return fetch(`/dashboard/listarTentativas/${idUsuario}`);
+    }).then(lerResposta).then(function (tentativas) {
+        let antigasPrimeiro = [];
+        for (let i = tentativas.length - 1; i >= 0; i--) {
+            antigasPrimeiro.push(tentativas[i]);
         }
+        listarTentativas(antigasPrimeiro, total);
+        return fetch(`/dashboard/listarRevisao/${idUsuario}`);
+    }).then(lerResposta).then(function (perguntas) {
+        listarRevisao(perguntas);
+        botaoAtualizar.disabled = false;
     }).catch(function () {
         botaoAtualizar.disabled = false;
         mensagemDashboard.textContent = "Não foi possível carregar. Tente novamente.";

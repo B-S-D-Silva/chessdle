@@ -5,10 +5,8 @@ let resultadoQuiz = document.querySelector("#resultado");
 let botaoCorrigir = document.querySelector("#corrigir");
 let botaoReiniciar = document.querySelector("#reiniciar");
 let respostas = [];
-let chaveTentativa = "";
 
 function iniciarQuiz() {
-    chaveTentativa = `${Date.now()}-${Math.floor(Math.random() * 1000000000)}`;
     areaQuestoes.innerHTML = "";
     avisoQuiz.textContent = "";
     resultadoQuiz.hidden = true;
@@ -91,26 +89,19 @@ function enviarQuiz(evento) {
     bloquearQuiz(true);
     avisoQuiz.textContent = "Salvando seu resultado…";
 
-    let dados = { respostas: respostas, chaveTentativa: chaveTentativa };
+    let dados = { idUsuarioServer: Number(sessionStorage.ID_USUARIO), respostasServer: respostas };
 
-    fetch("/quiz/resultados", {
+    fetch("/quiz/salvar", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(dados)
     }).then(function (resposta) {
-        if (resposta.status === 401) {
-            window.location.href = "/login.html";
-            return;
-        }
         return resposta.json().then(function (dados) {
             if (resposta.ok) {
                 mostrarResultado(dados);
             } else {
                 bloquearQuiz(false);
                 avisoQuiz.textContent = dados.mensagem;
-                if (resposta.status === 409) {
-                    botaoReiniciar.hidden = false;
-                }
             }
         });
     }).catch(function () {
@@ -119,10 +110,14 @@ function enviarQuiz(evento) {
     });
 }
 
-formularioQuiz.onsubmit = enviarQuiz;
-botaoReiniciar.onclick = function () {
+function reiniciarQuiz() {
     bloquearQuiz(false);
     iniciarQuiz();
     areaQuestoes.querySelector("input").focus();
-};
-iniciarQuiz();
+}
+
+formularioQuiz.onsubmit = enviarQuiz;
+botaoReiniciar.onclick = reiniciarQuiz;
+if (validarSessao()) {
+    iniciarQuiz();
+}

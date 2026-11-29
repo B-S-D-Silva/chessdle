@@ -1,39 +1,40 @@
 let quizModel = require("../models/quizModel");
-let quiz = require("../services/quiz");
+let questoes = require("../../public/js/questoes");
 
 function salvar(req, res) {
-    let respostas = req.body.respostas;
-    let chave = req.body.chaveTentativa;
+    let idUsuario = Number(req.body.idUsuarioServer);
+    let respostas = req.body.respostasServer;
+    let acertos = 0;
 
-    if (typeof chave !== "string" || !/^[0-9]{10,16}-[0-9]{1,10}$/.test(chave)) {
-        res.status(400).json({ mensagem: "Identificador da tentativa inválido." });
+    if (!Number.isInteger(idUsuario) || idUsuario <= 0) {
+        res.status(400).json({ mensagem: "Entre na sua conta para responder." });
         return;
     }
 
-    let resultado = quiz.corrigir(respostas);
-
-    if (!resultado) {
+    if (!Array.isArray(respostas) || respostas.length !== questoes.length) {
         res.status(400).json({ mensagem: "Responda todas as perguntas." });
         return;
     }
 
-    quizModel.salvar(req.usuario.id, chave, resultado).then(function (salvo) {
-        res.status(201).json(salvo);
+    for (let i = 0; i < questoes.length; i++) {
+        if (!Number.isInteger(respostas[i]) || respostas[i] < 0 || respostas[i] >= questoes[i].alternativas.length) {
+            res.status(400).json({ mensagem: "Escolha uma alternativa válida." });
+            return;
+        }
+        if (respostas[i] === questoes[i].respostaCorreta) {
+            acertos++;
+        }
+    }
+
+    quizModel.salvar(idUsuario, acertos, respostas).then(function () {
+        res.json({ acertos: acertos, total: questoes.length });
     }).catch(function (erro) {
-        if (erro.code === "QUIZ_TENTATIVA_DIFERENTE") {
-            res.status(409).json({ mensagem: "Tentativa já salva. Use Tentar de novo para iniciar outra." });
+        if (erro.code === "ER_NO_REFERENCED_ROW" || erro.code === "ER_NO_REFERENCED_ROW_2") {
+            res.status(400).json({ mensagem: "Conta não encontrada. Entre novamente." });
         } else {
             res.status(500).json({ mensagem: "Não foi possível salvar. Tente novamente." });
         }
     });
 }
 
-function dashboard(req, res) {
-    quizModel.dashboard(req.usuario.id).then(function (dados) {
-        res.json(dados);
-    }).catch(function () {
-        res.status(500).json({ mensagem: "Não foi possível carregar seu desempenho." });
-    });
-}
-
-module.exports = { salvar, dashboard };
+module.exports = { salvar };

@@ -1,14 +1,9 @@
-const express = require("express");
-const router = express.Router();
-const quizController = require("../controllers/quizController");
-const { exigirSessao } = require("../middleware/sessao");
+let express = require("express");
+let router = express.Router();
+let quizController = require("../controllers/quizController");
 
-router.post("/resultados", exigirSessao, function (req, res) {
+router.post("/salvar", function (req, res) {
     quizController.salvar(req, res);
-});
-
-router.get("/dashboard", exigirSessao, function (req, res) {
-    quizController.dashboard(req, res);
 });
 
 module.exports = router;

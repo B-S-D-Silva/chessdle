@@ -1,44 +1,26 @@
-const mysql = require("mysql2");
+let mysql = require("mysql2");
 
-const mySqlConfig = {
+let mySqlConfig = {
     host: process.env.DB_HOST,
     database: process.env.DB_DATABASE,
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
-    port: Number(process.env.DB_PORT) || 3306
+    port: process.env.DB_PORT
 };
 
-function executar(instrucao, valores = []) {
+function executar(instrucao, valores) {
     return new Promise(function (resolve, reject) {
-        const conexao = mysql.createConnection(mySqlConfig);
-        conexao.execute(instrucao, valores, function (erro, resultados) {
+        let conexao = mysql.createConnection(mySqlConfig);
+
+        conexao.query(instrucao, valores, function (erro, resultado) {
             conexao.end();
             if (erro) {
                 reject(erro);
             } else {
-                resolve(resultados);
+                resolve(resultado);
             }
         });
     });
 }
 
-async function executarTransacao(operacao) {
-    const conexao = mysql.createConnection(mySqlConfig).promise();
-
-    try {
-        await conexao.beginTransaction();
-        const resultado = await operacao(async function (instrucao, valores = []) {
-            const [linhas] = await conexao.execute(instrucao, valores);
-            return linhas;
-        });
-        await conexao.commit();
-        return resultado;
-    } catch (erro) {
-        await conexao.rollback();
-        throw erro;
-    } finally {
-        await conexao.end();
-    }
-}
-
-module.exports = { executar, executarTransacao };
+module.exports = { executar };
