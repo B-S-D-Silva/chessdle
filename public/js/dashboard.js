@@ -18,7 +18,7 @@ function mostrarResumo(resumo) {
     document.querySelector("#melhor-percentual").textContent = melhor;
 }
 
-function listarTentativas(tentativas, total) {
+function mostrarEvolucao(tentativas) {
     let evolucao = document.querySelector("#kpi-evolucao");
     let textoEvolucao = document.querySelector("#texto-evolucao");
     evolucao.textContent = "—";
@@ -26,7 +26,9 @@ function listarTentativas(tentativas, total) {
     textoEvolucao.textContent = "A evolução fica disponível após duas tentativas.";
 
     if (tentativas.length >= 2) {
-        let diferenca = Number(tentativas[0].percentual) - Number(tentativas[1].percentual);
+        let ultima = Number(tentativas[0].percentual);
+        let anterior = Number(tentativas[1].percentual);
+        let diferenca = ultima - anterior;
         evolucao.textContent = `${diferenca.toFixed(1)} p.p.`;
         textoEvolucao.textContent = "A última tentativa teve o mesmo percentual da anterior.";
         if (diferenca > 0) {
@@ -38,6 +40,9 @@ function listarTentativas(tentativas, total) {
         }
     }
 
+}
+
+function listarTentativas(tentativas, total) {
     historico.innerHTML = "";
     grafico.innerHTML = "";
     document.querySelector("#historico-vazio").hidden = tentativas.length > 0;
@@ -115,6 +120,7 @@ function carregarDashboard() {
     }).then(lerResposta).then(function (perguntas) {
         let total = Number(resumo.tentativas);
         mostrarResumo(resumo);
+        mostrarEvolucao(tentativas);
         listarTentativas(tentativas, total);
         listarRevisao(perguntas, total);
         mensagemDashboard.textContent = "Resultados atualizados. Clique nos indicadores para explorar.";

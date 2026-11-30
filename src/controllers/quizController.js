@@ -11,17 +11,30 @@ function salvar(req, res) {
         return;
     }
 
-    if (!Array.isArray(respostas) || respostas.length !== questoes.length) {
+    if (!Array.isArray(respostas)) {
+        res.status(400).json({ mensagem: "Envie as respostas do quiz." });
+        return;
+    }
+
+    if (respostas.length !== questoes.length) {
         res.status(400).json({ mensagem: "Responda todas as perguntas." });
         return;
     }
 
     for (let i = 0; i < questoes.length; i++) {
-        if (!Number.isInteger(respostas[i]) || respostas[i] < 0 || respostas[i] >= questoes[i].alternativas.length) {
+        let resposta = respostas[i];
+        let pergunta = questoes[i];
+
+        if (!Number.isInteger(resposta)) {
             res.status(400).json({ mensagem: "Escolha uma alternativa válida." });
             return;
         }
-        if (respostas[i] === questoes[i].respostaCorreta) {
+
+        if (resposta < 0 || resposta >= pergunta.alternativas.length) {
+            res.status(400).json({ mensagem: "Escolha uma alternativa válida." });
+            return;
+        }
+        if (resposta === pergunta.respostaCorreta) {
             acertos++;
         }
     }

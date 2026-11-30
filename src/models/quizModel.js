@@ -2,31 +2,41 @@ let database = require("../database/config");
 let questoes = require("../../public/js/questoes");
 
 function salvar(idUsuario, acertos, respostas) {
-    let instrucaoSql = `
-        INSERT INTO quiz_tentativa (usuario_id, chave_tentativa, versao, acertos, total, finalizada_em)
-        VALUES (?, UUID(), '1', ?, ?, UTC_TIMESTAMP())
+    let sql = `
+        INSERT INTO tentativa (fkUsuario, acertos, total, dtTentativa)
+        VALUES (?, ?, ?, UTC_TIMESTAMP())
     `;
+    let dados = [idUsuario, acertos, questoes.length];
 
-    return database.executar(instrucaoSql, [idUsuario, acertos, questoes.length]).then(function (resultado) {
-        let valores = [];
+    return database.executar(sql, dados).then(function (resultado) {
+        let idTentativa = resultado.insertId;
+        return salvarRespostas(idTentativa, respostas);
+    });
+}
 
-        for (let i = 0; i < questoes.length; i++) {
-            let pergunta = questoes[i];
-            valores.push([
-                resultado.insertId,
-                i + 1,
-                pergunta.enunciado,
-                pergunta.alternativas[respostas[i]],
-                pergunta.alternativas[pergunta.respostaCorreta],
-                respostas[i] === pergunta.respostaCorreta
-            ]);
+function salvarRespostas(idTentativa, respostas) {
+    let dados = [];
+
+    for (let i = 0; i < questoes.length; i++) {
+        let pergunta = questoes[i];
+        let ordem = i + 1;
+        let escolhida = pergunta.alternativas[respostas[i]];
+        let correta = pergunta.alternativas[pergunta.respostaCorreta];
+        let acertou = 0;
+
+        if (respostas[i] === pergunta.respostaCorreta) {
+            acertou = 1;
         }
 
-        return database.executar(
-            "INSERT INTO quiz_resposta (tentativa_id, ordem, enunciado, alternativa_escolhida, alternativa_correta, acertou) VALUES ?",
-            [valores]
-        );
-    });
+        dados.push([idTentativa, ordem, pergunta.enunciado, escolhida, correta, acertou]);
+    }
+
+    let sql = `
+        INSERT INTO resposta
+        (fkTentativa, ordem, enunciado, alternativaEscolhida, alternativaCorreta, acertou)
+        VALUES ?
+    `;
+    return database.executar(sql, [dados]);
 }
 
 module.exports = { salvar };

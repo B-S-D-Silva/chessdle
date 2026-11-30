@@ -1,7 +1,7 @@
 let database = require("../database/config");
 
 function autenticar(email, senha) {
-    let instrucaoSql = "SELECT id, nome, email FROM usuario WHERE email = ? AND BINARY senha = ?";
+    let instrucaoSql = "SELECT idUsuario AS id, nome, email FROM usuario WHERE email = ? AND BINARY senha = ?";
     return database.executar(instrucaoSql, [email, senha]);
 }
 
